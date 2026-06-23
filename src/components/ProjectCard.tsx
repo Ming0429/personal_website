@@ -1,6 +1,9 @@
 import { useRef, useState, type MouseEvent } from 'react'
 import { motion } from 'framer-motion'
+import { GlassCard } from './GlassCard'
 import type { Project } from '../types/project'
+
+const MotionGlassCard = motion(GlassCard)
 
 export function ProjectCard({ project }: { project: Project }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -16,7 +19,7 @@ export function ProjectCard({ project }: { project: Project }) {
   }
 
   return (
-    <motion.div
+    <MotionGlassCard
       ref={ref}
       onMouseMove={onMove}
       onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
@@ -52,6 +55,6 @@ export function ProjectCard({ project }: { project: Project }) {
           </a>
         )}
       </div>
-    </motion.div>
+    </MotionGlassCard>
   )
 }
