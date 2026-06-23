@@ -1,13 +1,16 @@
 import { useRef, useState, type MouseEvent } from 'react'
 import { motion } from 'framer-motion'
 import { GlassCard } from './GlassCard'
+import { useIsLowPower, usePrefersReducedMotion } from '../lib/useMediaPref'
 import type { Project } from '../types/project'
 
 export function ProjectCard({ project }: { project: Project }) {
   const ref = useRef<HTMLDivElement>(null)
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
+  const reduceMotion = usePrefersReducedMotion() || useIsLowPower()
 
   function onMove(e: MouseEvent<HTMLDivElement>) {
+    if (reduceMotion) return
     const el = ref.current
     if (!el) return
     const rect = el.getBoundingClientRect()
@@ -18,18 +21,22 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.5 }}
+      transition={reduceMotion ? undefined : { duration: 0.5 }}
     >
       <GlassCard
         ref={ref}
         onMouseMove={onMove}
         onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-        style={{
-          transform: `perspective(800px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-        }}
+        style={
+          reduceMotion
+            ? undefined
+            : {
+                transform: `perspective(800px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+              }
+        }
         className="p-6 transition-shadow hover:shadow-[0_0_40px_-8px_#8b5cf6] will-change-transform"
       >
         <h3 className="text-xl font-semibold">{project.title}</h3>

@@ -15,6 +15,12 @@
 
 ## 本地开发
 
+Node.js 版本要求：`>=22.12.0`。如果使用 nvm：
+
+```bash
+nvm use
+```
+
 安装依赖：
 
 ```bash
@@ -59,15 +65,24 @@ npm run preview
 1. 本地开发完成后推送到 GitHub。
 2. 通过 GitHub → Gitee 同步仓库。
 3. 服务器从 Gitee 拉取最新代码。
-4. 在服务器项目目录执行：
+4. 确认服务器 Node.js 版本满足 `.nvmrc` / `package.json` 的要求：
+
+```bash
+node -v
+# 如使用 nvm：
+nvm install
+nvm use
+```
+
+5. 在服务器项目目录执行：
 
 ```bash
 npm ci
 npm run build
 ```
 
-5. 将 nginx 站点根目录指向项目的 `dist/`。
-6. nginx 配置可参考 `deploy/nginx.conf.example`，其中 `try_files` 已按 SPA 刷新场景配置。
+6. 将 nginx 站点根目录指向项目的 `dist/`。
+7. nginx 配置可参考 `deploy/nginx.conf.example`，其中 `try_files` 已按 SPA 刷新场景配置。
 
 ## 构建产物
 
