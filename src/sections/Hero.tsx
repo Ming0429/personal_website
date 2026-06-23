@@ -30,7 +30,7 @@ export function Hero() {
           <div className="h-full w-full bg-[radial-gradient(circle_at_30%_40%,#8b5cf655,transparent_60%),radial-gradient(circle_at_70%_60%,#22d3ee44,transparent_60%)]" />
         ) : (
           <Suspense fallback={<div className="h-full w-full bg-base" />}>
-            <HeroScene reduced={false} />
+            <HeroScene />
           </Suspense>
         )}
       </div>
