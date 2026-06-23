@@ -7,6 +7,9 @@ const links = [
 
 export function Navbar() {
   function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return
+    }
     e.preventDefault()
     const target = document.querySelector(href)
     if (!target) return
