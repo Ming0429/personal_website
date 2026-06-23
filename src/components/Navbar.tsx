@@ -52,7 +52,7 @@ export function Navbar() {
           key={link.href}
           href={link.href}
           onClick={(e) => scrollToSection(e, link.href)}
-          className={`rounded-full px-4 py-2 text-sm transition-colors ${
+          className={`whitespace-nowrap rounded-full px-4 py-2 text-sm transition-colors ${
             active === link.href
               ? 'bg-white/15 text-white'
               : 'text-white/70 hover:bg-white/10 hover:text-white'
