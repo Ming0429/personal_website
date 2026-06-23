@@ -1,5 +1,6 @@
 import { Navbar } from './components/Navbar'
 import { Hero } from './sections/Hero'
+import { About } from './sections/About'
 import { Projects } from './sections/Projects'
 
 function App() {
@@ -9,7 +10,7 @@ function App() {
       <main>
         <Hero />
         <Projects />
-        <section id="about" className="min-h-screen" />
+        <About />
         <section id="contact" className="min-h-screen" />
       </main>
     </>
