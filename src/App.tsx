@@ -1,10 +1,17 @@
+import { Navbar } from './components/Navbar'
+
 function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="glass rounded-2xl p-10">
-        <h1 className="text-3xl">玻璃拟态测试</h1>
-      </div>
-    </div>
+    <>
+      <Navbar />
+      <main>
+        <section id="hero" className="min-h-screen" />
+        <section id="projects" className="min-h-screen" />
+        <section id="about" className="min-h-screen" />
+        <section id="contact" className="min-h-screen" />
+      </main>
+    </>
   )
 }
+
 export default App
