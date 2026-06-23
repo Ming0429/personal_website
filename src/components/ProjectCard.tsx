@@ -1,0 +1,57 @@
+import { useRef, useState, type MouseEvent } from 'react'
+import { motion } from 'framer-motion'
+import type { Project } from '../types/project'
+
+export function ProjectCard({ project }: { project: Project }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
+
+  function onMove(e: MouseEvent<HTMLDivElement>) {
+    const el = ref.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width - 0.5
+    const py = (e.clientY - rect.top) / rect.height - 0.5
+    setTilt({ rx: -py * 10, ry: px * 10 })
+  }
+
+  return (
+    <motion.div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+      style={{
+        transform: `perspective(800px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+      }}
+      className="glass rounded-2xl p-6 transition-shadow hover:shadow-[0_0_40px_-8px_#8b5cf6] will-change-transform"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.5 }}
+    >
+      <h3 className="text-xl font-semibold">{project.title}</h3>
+      <p className="mt-2 text-sm text-white/70">{project.description}</p>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <span key={tag} className="rounded-full bg-white/10 px-2 py-1 text-xs text-white/80">
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-4 flex gap-4 text-sm">
+        {project.url && (
+          <a href={project.url} target="_blank" rel="noreferrer" className="text-cyan-300 hover:underline">
+            访问
+          </a>
+        )}
+        {project.repo && (
+          <a href={project.repo} target="_blank" rel="noreferrer" className="text-violet-300 hover:underline">
+            源码
+          </a>
+        )}
+      </div>
+    </motion.div>
+  )
+}
