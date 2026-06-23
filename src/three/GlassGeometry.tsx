@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { MeshTransmissionMaterial, Float } from '@react-three/drei'
+import { MeshTransmissionMaterial, Float, Edges } from '@react-three/drei'
 import type { Mesh } from 'three'
 
 interface GlassGeometryProps {
@@ -26,6 +26,7 @@ export function GlassGeometry({ position, geometry, scale = 1 }: GlassGeometryPr
         {geometry === 'torus' && <torusGeometry args={[0.8, 0.3, 32, 64]} />}
         {geometry === 'box' && <boxGeometry args={[1.2, 1.2, 1.2]} />}
         <MeshTransmissionMaterial
+          color="#dff7ff"
           thickness={0.6}
           roughness={0.1}
           transmission={1}
@@ -33,6 +34,7 @@ export function GlassGeometry({ position, geometry, scale = 1 }: GlassGeometryPr
           chromaticAberration={0.4}
           backside
         />
+        <Edges threshold={15} color="#dff7ff" />
       </mesh>
     </Float>
   )
