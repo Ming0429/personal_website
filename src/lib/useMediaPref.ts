@@ -1,9 +1,19 @@
 import { useEffect, useState } from 'react'
 
+function getInitialMatch(query: string): boolean {
+  if (typeof window === 'undefined' || !('matchMedia' in window)) {
+    return false
+  }
+  return window.matchMedia(query).matches
+}
+
 function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(false)
+  const [matches, setMatches] = useState(() => getInitialMatch(query))
 
   useEffect(() => {
+    if (!('matchMedia' in window)) {
+      return
+    }
     const mq = window.matchMedia(query)
     setMatches(mq.matches)
     const handler = (e: MediaQueryListEvent) => setMatches(e.matches)
