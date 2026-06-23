@@ -1,11 +1,12 @@
 import { Navbar } from './components/Navbar'
+import { Hero } from './sections/Hero'
 
 function App() {
   return (
     <>
       <Navbar />
       <main>
-        <section id="hero" className="min-h-screen" />
+        <Hero />
         <section id="projects" className="min-h-screen" />
         <section id="about" className="min-h-screen" />
         <section id="contact" className="min-h-screen" />
