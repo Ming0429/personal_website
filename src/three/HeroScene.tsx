@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
 import { EffectComposer, Bloom } from '@react-three/postprocessing'
@@ -13,7 +14,9 @@ export function HeroScene() {
       <GlassGeometry position={[-2.2, 0.4, 0]} geometry="ico" scale={1.1} />
       <GlassGeometry position={[2.2, -0.3, -1]} geometry="torus" scale={1} />
       <GlassGeometry position={[0, 1.4, -2]} geometry="box" scale={0.8} />
-      <Environment preset="city" />
+      <Suspense fallback={null}>
+        <Environment preset="city" />
+      </Suspense>
       <EffectComposer>
         <Bloom intensity={0.8} luminanceThreshold={0.2} mipmapBlur />
       </EffectComposer>
