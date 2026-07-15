@@ -66,7 +66,7 @@ export const siteContent: Record<Locale, SiteContent> = {
       ],
     },
     experience: { eyebrow: 'Experience', title: '工作与教育经历', job: '北京亿玛在线｜前端工程师 · AI 视频与信息流业务', period: '2022.07 — 至今', summary: '负责 React/Vue 前端、Node.js 服务、数据库、Redis 任务编排及媒体处理，业务覆盖 AI 视频生产、素材运营、批量投放、报表和预警。', education: '黑龙江科技大学｜计算机科学与技术｜本科', educationPeriod: '2018.09 — 2022.06' },
-    contact: { eyebrow: 'Contact', title: '一起构建下一款 AI 产品', body: '关注 AI 全栈、前端工程与 AI 视频方向的工作机会。', emailLabel: '发送邮件' },
+    contact: { eyebrow: 'Contact', title: '一起构建下一款 AI 产品', body: '关注 AI 全栈、前端工程与 AI 视频方向的工作机会。', emailLabel: '17611768486@163.com' },
     languageLabel: '切换语言',
   },
   en: {
@@ -86,7 +86,7 @@ export const siteContent: Record<Locale, SiteContent> = {
       { title: 'Python Backend', description: 'Multimodal analysis services and structured pipelines.', items: ['Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'pytest', 'Gemini', 'Qwen-VL'] },
     ] },
     experience: { eyebrow: 'Experience', title: 'Work & Education', job: 'Eclicks｜Frontend Engineer · AI Video & Performance Marketing', period: 'Jul 2022 — Present', summary: 'Builds React/Vue interfaces, Node.js services, database and Redis workflows, and media processing for AI video production, asset operations, campaign delivery, reporting, and alerts.', education: 'Heilongjiang University of Science and Technology｜B.S. in Computer Science', educationPeriod: 'Sep 2018 — Jun 2022' },
-    contact: { eyebrow: 'Contact', title: 'Let’s build the next AI product', body: 'Open to AI full-stack, frontend engineering, and AI video opportunities.', emailLabel: 'Send Email' },
+    contact: { eyebrow: 'Contact', title: 'Let’s build the next AI product', body: 'Open to AI full-stack, frontend engineering, and AI video opportunities.', emailLabel: '17611768486@163.com' },
     languageLabel: 'Change language',
   },
 }

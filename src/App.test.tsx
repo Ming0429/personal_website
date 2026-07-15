@@ -53,6 +53,7 @@ describe('App recruiter landing page', () => {
 
   it('renders desensitized case studies with only the public product link', () => {
     const { container } = renderApp()
+    const workSection = container.querySelector('#work')
 
     expect(
       screen.getByRole('heading', { name: 'AI 创意内容生产与信息流运营平台' }),
@@ -64,7 +65,7 @@ describe('App recruiter landing page', () => {
     expect(productLink).toHaveAttribute('target', '_blank')
     expect(productLink).toHaveAttribute('rel', expect.stringContaining('noreferrer'))
 
-    expect(container).not.toHaveTextContent('17611768486')
+    expect(workSection).not.toHaveTextContent('17611768486')
     expect(container).not.toHaveTextContent('guojiaming0429@gmail.com')
     expect(container).not.toHaveTextContent('下载简历')
     expect(container).not.toHaveTextContent('Download Resume')
@@ -99,11 +100,11 @@ describe('App recruiter landing page', () => {
 
     expect(mailLinks.length).toBeGreaterThan(0)
     expect(mailLinks.every((link) => link.getAttribute('href') === 'mailto:17611768486@163.com')).toBe(true)
-    expect(screen.getByRole('link', { name: '发送邮件' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: '17611768486@163.com' })).toHaveAttribute(
       'href',
       'mailto:17611768486@163.com',
     )
-    expect(container).not.toHaveTextContent('17611768486')
+    expect(container).toHaveTextContent('17611768486@163.com')
     expect(container).not.toHaveTextContent('guojiaming0429@gmail.com')
     expect(container).not.toHaveTextContent('下载简历')
     expect(container).not.toHaveTextContent('Download Resume')
@@ -166,6 +167,12 @@ describe('App recruiter landing page', () => {
       'style',
       expect.stringContaining('flex-wrap: nowrap'),
     )
+  })
+
+  it('keeps the navigation fixed at narrow viewport widths', () => {
+    const { container } = renderApp()
+
+    expect(container.querySelector('.site-header')).toHaveStyle({ position: 'fixed' })
   })
 
   it('does not give the single page navigation a stale English-only label', () => {

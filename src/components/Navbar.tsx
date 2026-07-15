@@ -58,7 +58,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="site-header">
+    <header className="site-header" style={{ position: 'fixed' }}>
       <nav className="navbar surface">
         <div className="navbar__links" style={{ flexWrap: 'nowrap' }}>
           {links.map(({ id, contentKey }) => {
