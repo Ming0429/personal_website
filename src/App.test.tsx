@@ -49,4 +49,23 @@ describe('App recruiter landing page', () => {
       'mailto:17611768486@163.com',
     )
   })
+
+  it('renders desensitized case studies with only the public product link', () => {
+    const { container } = renderApp()
+
+    expect(
+      screen.getByRole('heading', { name: 'AI 创意内容生产与信息流运营平台' }),
+    ).toBeVisible()
+    expect(screen.getByRole('heading', { name: '素材智能分析平台' })).toBeVisible()
+
+    const productLink = screen.getByRole('link', { name: '访问在线产品' })
+    expect(productLink).toHaveAttribute('href', 'https://material.minlya.com')
+    expect(productLink).toHaveAttribute('target', '_blank')
+    expect(productLink).toHaveAttribute('rel', expect.stringContaining('noreferrer'))
+
+    expect(container).not.toHaveTextContent('17611768486')
+    expect(container).not.toHaveTextContent('guojiaming0429@gmail.com')
+    expect(container).not.toHaveTextContent('下载简历')
+    expect(container).not.toHaveTextContent('Download Resume')
+  })
 })
