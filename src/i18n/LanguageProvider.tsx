@@ -1,4 +1,4 @@
-import { useMemo, useState, type PropsWithChildren } from 'react'
+import { useEffect, useMemo, useState, type PropsWithChildren } from 'react'
 import { LanguageContext } from './LanguageContext'
 import { siteContent, type Locale } from './siteContent'
 
@@ -20,6 +20,9 @@ function getInitialLocale(): Locale {
 
 export function LanguageProvider({ children }: PropsWithChildren) {
   const [locale, setLocaleState] = useState<Locale>(getInitialLocale)
+  useEffect(() => {
+    document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en'
+  }, [locale])
   const setLocale = (next: Locale) => {
     setLocaleState(next)
     try {

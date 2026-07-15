@@ -46,7 +46,7 @@ export function CaseStudyCard({
           ))}
         </ul>
         {href && linkLabel ? (
-          <a className="button button--secondary case-study__link" href={href} target="_blank" rel="noreferrer">
+          <a className="button button--secondary case-study__link" href={href} target="_blank" rel="noopener noreferrer">
             {linkLabel}
           </a>
         ) : null}

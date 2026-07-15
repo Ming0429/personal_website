@@ -1,5 +1,6 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import entryDocument from '../index.html?raw'
 import App from './App'
 import { LanguageProvider } from './i18n/LanguageProvider'
 
@@ -106,5 +107,55 @@ describe('App recruiter landing page', () => {
     expect(container).not.toHaveTextContent('guojiaming0429@gmail.com')
     expect(container).not.toHaveTextContent('下载简历')
     expect(container).not.toHaveTextContent('Download Resume')
+  })
+
+  it('rejects phone, social, placeholder, resume, and download link targets', () => {
+    const { container } = renderApp()
+    const links = Array.from(container.querySelectorAll<HTMLAnchorElement>('a'))
+    const hrefs = links.map((link) => link.getAttribute('href') ?? '')
+    const forbiddenTarget = /^(?:$|tel:|javascript:|#$)|(?:example|linkedin|github|twitter|weibo|zhihu|xiaohongshu|douyin)\.com|(?:^|\/\/)(?:www\.)?x\.com|(?:resume|cv|download)(?:[./?#_-]|$)/i
+
+    expect(hrefs.some((href) => forbiddenTarget.test(href))).toBe(false)
+    expect(links.some((link) => link.hasAttribute('download'))).toBe(false)
+
+    const externalLinks = links.filter((link) => /^https?:\/\//.test(link.getAttribute('href') ?? ''))
+    expect(externalLinks).toHaveLength(1)
+    expect(externalLinks[0]).toHaveAttribute('href', 'https://material.minlya.com')
+    expect(externalLinks[0]).toHaveAttribute('rel', expect.stringContaining('noreferrer'))
+    expect(externalLinks[0]).toHaveAttribute('rel', expect.stringContaining('noopener'))
+  })
+
+  it('switches every recruiter-facing section to English and back to Chinese', () => {
+    renderApp()
+
+    const chineseButton = screen.getByRole('button', { name: '中文' })
+    const englishButton = screen.getByRole('button', { name: 'EN' })
+    expect(chineseButton).toHaveAttribute('aria-pressed', 'true')
+    expect(englishButton).toHaveAttribute('aria-pressed', 'false')
+
+    fireEvent.click(englishButton)
+
+    expect(englishButton).toHaveAttribute('aria-pressed', 'true')
+    expect(chineseButton).toHaveAttribute('aria-pressed', 'false')
+    expect(document.documentElement).toHaveAttribute('lang', 'en')
+    expect(screen.getByRole('heading', { name: 'Turning AI video capabilities into reliable, shippable products.' })).toBeVisible()
+    expect(within(screen.getByRole('navigation')).getByRole('link', { name: 'Work' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'View Live Product' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'What I Build With' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Eclicks｜Frontend Engineer · AI Video & Performance Marketing' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Let’s build the next AI product' })).toBeVisible()
+
+    fireEvent.click(chineseButton)
+
+    expect(chineseButton).toHaveAttribute('aria-pressed', 'true')
+    expect(englishButton).toHaveAttribute('aria-pressed', 'false')
+    expect(document.documentElement).toHaveAttribute('lang', 'zh-CN')
+    expect(screen.getByText('AI 全栈工程师（偏前端）')).toBeVisible()
+  })
+
+  it('loads no remote scripts, stylesheets, images, or fonts', () => {
+    expect(entryDocument).not.toMatch(
+      /<(?:link|script|img)\b[^>]*(?:href|src)=["']https?:\/\//i,
+    )
   })
 })
