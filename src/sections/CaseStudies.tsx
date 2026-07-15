@@ -1,9 +1,8 @@
 import { CaseStudyCard } from '../components/CaseStudyCard'
-import { useLanguage } from '../i18n/LanguageContext'
+import { siteContent } from '../i18n/siteContent'
 
 export function CaseStudies() {
-  const { content } = useLanguage()
-  const { work } = content
+  const { work } = siteContent
   const companyDetails = [
     { label: work.detailLabels.challenge, value: work.companyCase.challenge },
     { label: work.detailLabels.solution, value: work.companyCase.solution },
@@ -11,7 +10,7 @@ export function CaseStudies() {
   ]
 
   return (
-    <section id="work" className="case-studies section-shell" aria-labelledby="work-title">
+    <section id="work" className="case-studies section-shell" aria-labelledby="work-title" data-reveal>
       <header className="section-heading">
         <p className="eyebrow">{work.eyebrow}</p>
         <h2 id="work-title">{work.title}</h2>

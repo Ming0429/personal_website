@@ -2,7 +2,6 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import entryDocument from '../index.html?raw'
 import App from './App'
-import { LanguageProvider } from './i18n/LanguageProvider'
 
 class IntersectionObserverStub {
   observe = vi.fn()
@@ -12,7 +11,6 @@ class IntersectionObserverStub {
 
 describe('App recruiter landing page', () => {
   beforeEach(() => {
-    localStorage.setItem('portfolio-locale', 'zh')
     vi.stubGlobal('IntersectionObserver', IntersectionObserverStub)
     window.matchMedia = vi.fn().mockReturnValue({
       matches: false,
@@ -22,11 +20,8 @@ describe('App recruiter landing page', () => {
   })
 
   function renderApp() {
-    return render(
-      <LanguageProvider>
-        <App />
-      </LanguageProvider>,
-    )
+    document.documentElement.lang = 'zh-CN'
+    return render(<App />)
   }
 
   it('renders the recruiter headline immediately without a canvas', () => {
@@ -45,10 +40,85 @@ describe('App recruiter landing page', () => {
     expect(within(navigation).getAllByRole('link')).toHaveLength(5)
     expect(screen.getByText('AI 全栈工程师（偏前端）')).toBeVisible()
     expect(screen.getByRole('link', { name: '查看项目' })).toHaveAttribute('href', '#work')
-    expect(screen.getByRole('link', { name: '联系我' })).toHaveAttribute(
-      'href',
-      'mailto:17611768486@163.com',
+    expect(screen.getByRole('button', { name: '联系我' })).toBeVisible()
+  })
+
+  it('copies the approved email from both contact actions and announces the exact address', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    })
+    renderApp()
+
+    const actions = screen.getAllByRole('button', { name: /联系我|17611768486@163\.com/ })
+    expect(actions).toHaveLength(2)
+
+    fireEvent.click(actions[0])
+
+    expect(writeText).toHaveBeenCalledWith('17611768486@163.com')
+    expect(
+      await screen.findByRole('status'),
+    ).toHaveTextContent('邮箱已复制：17611768486@163.com')
+  })
+
+  it('falls back to a temporary text area when the Clipboard API rejects', async () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error('blocked')) },
+    })
+    Object.defineProperty(document, 'execCommand', {
+      configurable: true,
+      value: vi.fn().mockReturnValue(true),
+    })
+    renderApp()
+
+    fireEvent.click(screen.getByRole('button', { name: '联系我' }))
+
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      '邮箱已复制：17611768486@163.com',
     )
+    expect(document.execCommand).toHaveBeenCalledWith('copy')
+  })
+
+  it('keeps the exact email visible when every copy method fails', async () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error('blocked')) },
+    })
+    Object.defineProperty(document, 'execCommand', {
+      configurable: true,
+      value: vi.fn().mockReturnValue(false),
+    })
+    renderApp()
+
+    fireEvent.click(screen.getByRole('button', { name: '联系我' }))
+
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      '复制失败，请手动复制：17611768486@163.com',
+    )
+  })
+
+  it('falls back when the Clipboard API never settles', async () => {
+    vi.useFakeTimers()
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn(() => new Promise<void>(() => undefined)) },
+    })
+    Object.defineProperty(document, 'execCommand', {
+      configurable: true,
+      value: vi.fn().mockReturnValue(true),
+    })
+    renderApp()
+
+    fireEvent.click(screen.getByRole('button', { name: '联系我' }))
+    await vi.advanceTimersByTimeAsync(1000)
+
+    expect(document.execCommand).toHaveBeenCalledWith('copy')
+    expect(screen.getByRole('status')).toHaveTextContent(
+      '邮箱已复制：17611768486@163.com',
+    )
+    vi.useRealTimers()
   })
 
   it('renders desensitized case studies with only the public product link', () => {
@@ -96,14 +166,8 @@ describe('App recruiter landing page', () => {
 
   it('uses only the approved email address and offers no phone, social, or resume action', () => {
     const { container } = renderApp()
-    const mailLinks = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="mailto:"]'))
-
-    expect(mailLinks.length).toBeGreaterThan(0)
-    expect(mailLinks.every((link) => link.getAttribute('href') === 'mailto:17611768486@163.com')).toBe(true)
-    expect(screen.getByRole('link', { name: '17611768486@163.com' })).toHaveAttribute(
-      'href',
-      'mailto:17611768486@163.com',
-    )
+    expect(container.querySelector('a[href^="mailto:"]')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '17611768486@163.com' })).toBeVisible()
     expect(container).toHaveTextContent('17611768486@163.com')
     expect(container).not.toHaveTextContent('guojiaming0429@gmail.com')
     expect(container).not.toHaveTextContent('下载简历')
@@ -124,34 +188,6 @@ describe('App recruiter landing page', () => {
     expect(externalLinks[0]).toHaveAttribute('href', 'https://material.minlya.com')
     expect(externalLinks[0]).toHaveAttribute('rel', expect.stringContaining('noreferrer'))
     expect(externalLinks[0]).toHaveAttribute('rel', expect.stringContaining('noopener'))
-  })
-
-  it('switches every recruiter-facing section to English and back to Chinese', () => {
-    renderApp()
-
-    const chineseButton = screen.getByRole('button', { name: '中文' })
-    const englishButton = screen.getByRole('button', { name: 'EN' })
-    expect(chineseButton).toHaveAttribute('aria-pressed', 'true')
-    expect(englishButton).toHaveAttribute('aria-pressed', 'false')
-
-    fireEvent.click(englishButton)
-
-    expect(englishButton).toHaveAttribute('aria-pressed', 'true')
-    expect(chineseButton).toHaveAttribute('aria-pressed', 'false')
-    expect(document.documentElement).toHaveAttribute('lang', 'en')
-    expect(screen.getByRole('heading', { name: 'Turning AI video capabilities into reliable, shippable products.' })).toBeVisible()
-    expect(within(screen.getByRole('navigation')).getByRole('link', { name: 'Work' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'View Live Product' })).toBeVisible()
-    expect(screen.getByRole('heading', { name: 'What I Build With' })).toBeVisible()
-    expect(screen.getByRole('heading', { name: 'Eclicks｜Frontend Engineer · AI Video & Performance Marketing' })).toBeVisible()
-    expect(screen.getByRole('heading', { name: 'Let’s build the next AI product' })).toBeVisible()
-
-    fireEvent.click(chineseButton)
-
-    expect(chineseButton).toHaveAttribute('aria-pressed', 'true')
-    expect(englishButton).toHaveAttribute('aria-pressed', 'false')
-    expect(document.documentElement).toHaveAttribute('lang', 'zh-CN')
-    expect(screen.getByText('AI 全栈工程师（偏前端）')).toBeVisible()
   })
 
   it('loads no remote scripts, stylesheets, images, or fonts', () => {
@@ -183,5 +219,35 @@ describe('App recruiter landing page', () => {
     renderApp()
 
     expect(screen.getByRole('navigation')).not.toHaveAttribute('aria-label')
+  })
+
+  it('renders as a Chinese-only site without language controls', () => {
+    renderApp()
+
+    expect(document.documentElement).toHaveAttribute('lang', 'zh-CN')
+    expect(screen.queryByRole('button', { name: '中文' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'EN' })).not.toBeInTheDocument()
+    expect(screen.queryByText('郭家铭｜AI 全栈工程师（偏前端）')).not.toBeInTheDocument()
+    expect(screen.getByText('AI 全栈工程师（偏前端）')).toBeVisible()
+  })
+
+  it('enables scroll reveal only after the observer is available', () => {
+    const { container } = renderApp()
+    const work = container.querySelector('#work')
+
+    expect(document.documentElement).toHaveClass('reveal-enabled')
+    expect(work).toHaveClass('reveal-pending')
+  })
+
+  it('keeps every section immediately visible when reduced motion is requested', () => {
+    window.matchMedia = vi.fn().mockReturnValue({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })
+    const { container } = renderApp()
+
+    expect(document.documentElement).not.toHaveClass('reveal-enabled')
+    expect(container.querySelector('#work')).not.toHaveClass('reveal-pending')
   })
 })

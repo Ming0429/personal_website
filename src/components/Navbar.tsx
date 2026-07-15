@@ -1,6 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react'
-import { useLanguage } from '../i18n/LanguageContext'
-import { LanguageToggle } from './LanguageToggle'
+import { siteContent } from '../i18n/siteContent'
 
 const links = [
   { id: 'home', contentKey: 'home' },
@@ -11,7 +10,6 @@ const links = [
 ] as const
 
 export function Navbar() {
-  const { content } = useLanguage()
   const [active, setActive] = useState('#home')
 
   useEffect(() => {
@@ -73,12 +71,11 @@ export function Navbar() {
                 aria-current={active === href ? 'page' : undefined}
                 onClick={(event) => scrollToSection(event, href)}
               >
-                {content.nav[contentKey]}
+                {siteContent.nav[contentKey]}
               </a>
             )
           })}
         </div>
-        <LanguageToggle />
       </nav>
     </header>
   )

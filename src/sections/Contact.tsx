@@ -1,16 +1,20 @@
-import { useLanguage } from '../i18n/LanguageContext'
+import { siteContent } from '../i18n/siteContent'
 
-export function Contact() {
-  const { content } = useLanguage()
+interface ContactProps {
+  onCopyEmail: () => Promise<void>
+}
+
+export function Contact({ onCopyEmail }: ContactProps) {
+  const { contact } = siteContent
 
   return (
-    <section id="contact" className="contact section-shell surface" aria-labelledby="contact-title">
-      <p className="eyebrow">{content.contact.eyebrow}</p>
-      <h2 id="contact-title">{content.contact.title}</h2>
-      <p>{content.contact.body}</p>
-      <a className="button button--primary" href="mailto:17611768486@163.com">
-        {content.contact.emailLabel}
-      </a>
+    <section id="contact" className="contact section-shell surface" aria-labelledby="contact-title" data-reveal>
+      <p className="eyebrow">{contact.eyebrow}</p>
+      <h2 id="contact-title">{contact.title}</h2>
+      <p>{contact.body}</p>
+      <button className="button button--primary" type="button" onClick={onCopyEmail}>
+        {contact.emailLabel}
+      </button>
     </section>
   )
 }

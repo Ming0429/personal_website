@@ -1,11 +1,10 @@
-import { useLanguage } from '../i18n/LanguageContext'
+import { siteContent } from '../i18n/siteContent'
 
 export function Experience() {
-  const { content } = useLanguage()
-  const copy = content.experience
+  const copy = siteContent.experience
 
   return (
-    <section id="experience" className="section-shell" aria-labelledby="experience-title">
+    <section id="experience" className="section-shell" aria-labelledby="experience-title" data-reveal>
       <header className="section-heading">
         <p className="eyebrow">{copy.eyebrow}</p>
         <h2 id="experience-title">{copy.title}</h2>

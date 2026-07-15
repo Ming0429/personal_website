@@ -1,11 +1,10 @@
-import { useLanguage } from '../i18n/LanguageContext'
+import { siteContent } from '../i18n/siteContent'
 
 export function Capabilities() {
-  const { content } = useLanguage()
-  const copy = content.capabilities
+  const copy = siteContent.capabilities
 
   return (
-    <section id="capabilities" className="section-shell" aria-labelledby="capabilities-title">
+    <section id="capabilities" className="section-shell" aria-labelledby="capabilities-title" data-reveal>
       <header className="section-heading">
         <p className="eyebrow">{copy.eyebrow}</p>
         <h2 id="capabilities-title">{copy.title}</h2>

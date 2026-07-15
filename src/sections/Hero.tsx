@@ -1,28 +1,32 @@
 import { AmbientBackdrop } from '../components/AmbientBackdrop'
 import { ProofStrip } from '../components/ProofStrip'
-import { useLanguage } from '../i18n/LanguageContext'
+import { siteContent } from '../i18n/siteContent'
 
-export function Hero() {
-  const { content } = useLanguage()
+interface HeroProps {
+  onCopyEmail: () => Promise<void>
+}
+
+export function Hero({ onCopyEmail }: HeroProps) {
+  const { hero, proofs } = siteContent
 
   return (
     <section id="home" className="hero section-shell">
       <AmbientBackdrop />
       <div className="hero__content">
-        <p className="eyebrow">{content.hero.eyebrow}</p>
-        <p className="hero__name">{content.hero.name}</p>
-        <h1>{content.hero.headline}</h1>
-        <p className="hero__role">{content.hero.role}</p>
-        <p className="hero__summary">{content.hero.summary}</p>
+        <p className="eyebrow hero-reveal hero-reveal--1">{hero.eyebrow}</p>
+        <p className="hero__name hero-reveal hero-reveal--2">{hero.name}</p>
+        <h1 className="hero-reveal hero-reveal--3">{hero.headline}</h1>
+        <p className="hero__role hero-reveal hero-reveal--4">{hero.role}</p>
+        <p className="hero__summary hero-reveal hero-reveal--4">{hero.summary}</p>
         <div className="hero__actions">
           <a className="button button--primary" href="#work">
-            {content.hero.workCta}
+            {hero.workCta}
           </a>
-          <a className="button button--secondary" href="mailto:17611768486@163.com">
-            {content.hero.contactCta}
-          </a>
+          <button className="button button--secondary" type="button" onClick={onCopyEmail}>
+            {hero.contactCta}
+          </button>
         </div>
-        <ProofStrip items={content.proofs} />
+        <ProofStrip items={proofs} />
       </div>
     </section>
   )
