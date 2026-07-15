@@ -68,4 +68,43 @@ describe('App recruiter landing page', () => {
     expect(container).not.toHaveTextContent('下载简历')
     expect(container).not.toHaveTextContent('Download Resume')
   })
+
+  it('presents four factual capability groups without progress bars', () => {
+    renderApp()
+
+    expect(screen.getByRole('heading', { name: '前端工程' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Node.js 后端' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'AI 与多媒体' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Python 后端' })).toBeVisible()
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+  })
+
+  it('shows the current role and education in the experience timeline', () => {
+    renderApp()
+
+    expect(
+      screen.getByRole('heading', {
+        name: '北京亿玛在线｜前端工程师 · AI 视频与信息流业务',
+      }),
+    ).toBeVisible()
+    expect(
+      screen.getByRole('heading', { name: '黑龙江科技大学｜计算机科学与技术｜本科' }),
+    ).toBeVisible()
+  })
+
+  it('uses only the approved email address and offers no phone, social, or resume action', () => {
+    const { container } = renderApp()
+    const mailLinks = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="mailto:"]'))
+
+    expect(mailLinks.length).toBeGreaterThan(0)
+    expect(mailLinks.every((link) => link.getAttribute('href') === 'mailto:17611768486@163.com')).toBe(true)
+    expect(screen.getByRole('link', { name: '发送邮件' })).toHaveAttribute(
+      'href',
+      'mailto:17611768486@163.com',
+    )
+    expect(container).not.toHaveTextContent('17611768486')
+    expect(container).not.toHaveTextContent('guojiaming0429@gmail.com')
+    expect(container).not.toHaveTextContent('下载简历')
+    expect(container).not.toHaveTextContent('Download Resume')
+  })
 })
