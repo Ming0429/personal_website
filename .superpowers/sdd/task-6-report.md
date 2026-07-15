@@ -31,7 +31,7 @@ Complete on `feat/build-site`.
 
 - Scope matches the Task 6 brief. The only additional source change is the focused LanguageContext/LanguageProvider split required for the mandated repository-wide lint gate.
 - Existing language-provider behavior and tests are preserved; only import locations changed for the provider component.
-- The runtime dependency graph contains none of the five removed packages. The pre-existing `@types/three` development-only declaration package remains because it was not included in the brief's exact uninstall list and does not install the `three` runtime package.
+- The dependency graph contains none of the removed Three.js, React Three Fiber, postprocessing, React Query, or `@types/three` packages.
 - Metadata contains no phone number, resume link, or resume payload.
 - README no longer claims 3D, React Query, or the removed projects service as active features.
 
@@ -41,4 +41,25 @@ Context7 was not called because the task context states its quota is exhausted. 
 
 ## Concerns
 
-None blocking. `@types/three` is now likely removable in a separately authorized dependency cleanup, but was intentionally left untouched to preserve the exact dependency-removal scope.
+None.
+
+## Review fix: complete Three.js type-stack removal
+
+The review identified that the unused direct devDependency `@types/three` still retained obsolete Three-adjacent packages. Source and type-reference scans confirmed there were no consumers, so the dependency was removed with:
+
+```bash
+npm uninstall @types/three
+```
+
+The command removed 7 packages and refreshed `package.json` and `package-lock.json`.
+
+Post-fix verification evidence:
+
+- `npm test`: PASS — 3 test files and 13 tests passed.
+- `npm run lint`: PASS — repo-wide ESLint exited 0.
+- `npx tsc --noEmit`: PASS — exited 0.
+- `npm run build`: PASS — Vite 8.0.16 transformed 29 modules; output contains only `dist/assets/index-CuWbgNMh.js` and no `HeroScene-*.js` chunk.
+- Source/manifest scan: PASS — no `@types/three`, `@react-three`, React Query, `three` imports, `HeroScene`, `GlassGeometry`, `useProjects`, or `projectsService` matches.
+- Dependency scan: PASS — `npm ls @types/three @react-three/drei @react-three/fiber @react-three/postprocessing @tanstack/react-query three --all` reports `(empty)`.
+- Deleted-path scan: PASS — no `src/three` directory and no `src/assets/hero.png`.
+- `git diff --check`: PASS.
