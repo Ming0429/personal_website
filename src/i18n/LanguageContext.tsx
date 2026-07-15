@@ -18,7 +18,11 @@ function getInitialLocale(): Locale {
   } catch {
     return 'zh'
   }
-  return navigator.language.toLowerCase().startsWith('en') ? 'en' : 'zh'
+  try {
+    return navigator.language.toLowerCase().startsWith('en') ? 'en' : 'zh'
+  } catch {
+    return 'zh'
+  }
 }
 
 export function LanguageProvider({ children }: PropsWithChildren) {

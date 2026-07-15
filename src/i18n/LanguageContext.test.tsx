@@ -36,4 +36,20 @@ describe('LanguageProvider', () => {
     expect(screen.getByText('zh')).toBeInTheDocument()
     expect(screen.getByText('AI 全栈工程师（偏前端）')).toBeInTheDocument()
   })
+
+  it('falls back to Chinese when browser-language detection throws', () => {
+    vi.spyOn(window.navigator, 'language', 'get').mockImplementation(() => { throw new Error('blocked') })
+    render(<LanguageProvider><Probe /></LanguageProvider>)
+    expect(screen.getByText('zh')).toBeInTheDocument()
+    expect(screen.getByText('AI 全栈工程师（偏前端）')).toBeInTheDocument()
+  })
+
+  it('keeps a manual switch in memory when storage writes throw', () => {
+    vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('en-US')
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked') })
+    render(<LanguageProvider><Probe /></LanguageProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'switch' }))
+    expect(screen.getByText('zh')).toBeInTheDocument()
+    expect(screen.getByText('AI 全栈工程师（偏前端）')).toBeInTheDocument()
+  })
 })
