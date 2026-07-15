@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 
 function getInitialMatch(query: string): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -7,21 +7,23 @@ function getInitialMatch(query: string): boolean {
   return window.matchMedia(query).matches
 }
 
+function getServerSnapshot(): boolean {
+  return false
+}
+
 function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(() => getInitialMatch(query))
-
-  useEffect(() => {
+  const subscribe = useCallback((onStoreChange: () => void) => {
     if (typeof window.matchMedia !== 'function') {
-      return
+      return () => undefined
     }
-    const mq = window.matchMedia(query)
-    setMatches(mq.matches)
-    const handler = (e: MediaQueryListEvent) => setMatches(e.matches)
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [query])
 
-  return matches
+    const mediaQuery = window.matchMedia(query)
+    mediaQuery.addEventListener('change', onStoreChange)
+    return () => mediaQuery.removeEventListener('change', onStoreChange)
+  }, [query])
+  const getSnapshot = useCallback(() => getInitialMatch(query), [query])
+
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
 
 export function usePrefersReducedMotion(): boolean {
