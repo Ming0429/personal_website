@@ -1,15 +1,8 @@
-import { createContext, useContext, useMemo, useState, type PropsWithChildren } from 'react'
-import { siteContent, type Locale, type SiteContent } from './siteContent'
+import { useMemo, useState, type PropsWithChildren } from 'react'
+import { LanguageContext } from './LanguageContext'
+import { siteContent, type Locale } from './siteContent'
 
 const STORAGE_KEY = 'portfolio-locale'
-
-interface LanguageValue {
-  locale: Locale
-  setLocale: (locale: Locale) => void
-  content: SiteContent
-}
-
-const LanguageContext = createContext<LanguageValue | null>(null)
 
 function getInitialLocale(): Locale {
   try {
@@ -37,10 +30,4 @@ export function LanguageProvider({ children }: PropsWithChildren) {
   }
   const value = useMemo(() => ({ locale, setLocale, content: siteContent[locale] }), [locale])
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
-}
-
-export function useLanguage(): LanguageValue {
-  const value = useContext(LanguageContext)
-  if (!value) throw new Error('useLanguage must be used within LanguageProvider')
-  return value
 }

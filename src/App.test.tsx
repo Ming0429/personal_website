@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
-import { LanguageProvider } from './i18n/LanguageContext'
+import { LanguageProvider } from './i18n/LanguageProvider'
 
 class IntersectionObserverStub {
   observe = vi.fn()
