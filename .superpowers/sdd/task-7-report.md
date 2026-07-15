@@ -9,6 +9,8 @@ Complete.
 - Added full bilingual integration coverage for Hero, navigation, case CTA, capabilities, experience, and contact copy.
 - Verified and asserted `aria-pressed` state in both directions on the language controls.
 - Kept the document language synchronized with the selected locale (`zh-CN` / `en`).
+- Kept all five 375px navigation links on one row in both languages while preserving 44px minimum touch targets.
+- Removed the redundant, fixed-English navigation `aria-label`; the page has a single unambiguous `nav` landmark.
 - Added link-attribute privacy coverage that rejects empty and `#` placeholders, `javascript:`, `tel:`, social-platform/example targets, resume/CV/download targets, and the `download` attribute.
 - Restricted external product links to the approved `https://material.minlya.com` target and required `noopener noreferrer`.
 - Removed Google Fonts preconnect/stylesheet tags so the production page has no remote scripts, stylesheets, images, or font dependencies.
@@ -67,10 +69,27 @@ At 375, 768, 1024, and 1440 pixels, both Chinese and English layouts were loaded
 - English set `<html lang="en">`; Chinese set `<html lang="zh-CN">`.
 - Full-page screenshots for all four widths were inspected manually; navigation, ambient shapes, case details, cards, timeline, and contact content had no visible overlap or clipping.
 
+### 375px review correction
+
+The initial QA script only calculated `navRows` for Chinese and incorrectly generalized that result to English. Independent review correctly identified that `Contact` wrapped in the original 375px English screenshot. The final fix explicitly prevents wrapping and uses mobile-only `min-width: 44px`, 4px horizontal link padding, and zero link gap.
+
+The corrected Chromium run measured Chinese and English separately:
+
+- Chinese: one row; every navigation link exactly 44x44px.
+- English: one row; link widths 48.125, 44, 88.5, 83.875, and 62.297px; every link 44px high.
+- Both languages: `scrollWidth === innerWidth === 375`, no clipped controls, and no undersized anchor or button.
+- Navigation `aria-label` was absent in both languages.
+
+The corrected screenshots were inspected manually at:
+
+```text
+/tmp/task7-375-zh-fixed.png
+/tmp/task7-375-en-fixed.png
+```
+
 Reproducible screenshots were generated outside the repository at:
 
 ```text
-/tmp/task7-375-en.png
 /tmp/task7-768-en.png
 /tmp/task7-1024-en.png
 /tmp/task7-1440-en.png
@@ -88,7 +107,7 @@ Reproducible screenshots were generated outside the repository at:
 ```text
 npm test
 Test Files  3 passed (3)
-Tests       16 passed (16)
+Tests       18 passed (18)
 
 npm run lint
 Exit code   0
@@ -99,8 +118,8 @@ Exit code   0
 npm run build
 29 modules transformed
 dist/index.html                  0.94 kB | gzip 0.56 kB
-dist/assets/index-DQ53ML-h.css 28.80 kB | gzip 6.67 kB
-dist/assets/index-DX605OhM.js 204.91 kB | gzip 65.33 kB
+dist/assets/index-CoCtETPJ.css 28.86 kB | gzip 6.69 kB
+dist/assets/index-zDVK14vD.js 204.90 kB | gzip 65.34 kB
 Exit code   0
 
 git diff --check

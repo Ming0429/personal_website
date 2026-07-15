@@ -158,4 +158,19 @@ describe('App recruiter landing page', () => {
       /<(?:link|script|img)\b[^>]*(?:href|src)=["']https?:\/\//i,
     )
   })
+
+  it('keeps the mobile navigation links on one row', () => {
+    const { container } = renderApp()
+
+    expect(container.querySelector('.navbar__links')).toHaveAttribute(
+      'style',
+      expect.stringContaining('flex-wrap: nowrap'),
+    )
+  })
+
+  it('does not give the single page navigation a stale English-only label', () => {
+    renderApp()
+
+    expect(screen.getByRole('navigation')).not.toHaveAttribute('aria-label')
+  })
 })
