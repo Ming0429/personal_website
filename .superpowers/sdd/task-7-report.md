@@ -139,5 +139,7 @@ Exit code   0
 - `index.html`
 - `src/App.test.tsx`
 - `src/components/CaseStudyCard.tsx`
+- `src/components/Navbar.tsx`
 - `src/i18n/LanguageProvider.tsx`
+- `src/styles/index.css`
 - `.superpowers/sdd/task-7-report.md`

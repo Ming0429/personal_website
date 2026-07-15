@@ -159,7 +159,7 @@ describe('App recruiter landing page', () => {
     )
   })
 
-  it('keeps the mobile navigation links on one row', () => {
+  it('prevents responsive CSS from enabling navigation wrapping', () => {
     const { container } = renderApp()
 
     expect(container.querySelector('.navbar__links')).toHaveAttribute(
