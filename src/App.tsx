@@ -1,8 +1,5 @@
 import { Navbar } from './components/Navbar'
-import { Contact } from './sections/Contact'
 import { Hero } from './sections/Hero'
-import { About } from './sections/About'
-import { Projects } from './sections/Projects'
 
 function App() {
   return (
@@ -10,9 +7,10 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <Projects />
-        <About />
-        <Contact />
+        <section id="work" className="section-shell" />
+        <section id="capabilities" className="section-shell" />
+        <section id="experience" className="section-shell" />
+        <section id="contact" className="section-shell" />
       </main>
     </>
   )
