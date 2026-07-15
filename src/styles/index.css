@@ -97,9 +97,15 @@ button:focus-visible,
   flex-wrap: wrap;
   align-items: center;
   gap: 2px;
+  scrollbar-width: none;
+}
+
+.navbar__links::-webkit-scrollbar {
+  display: none;
 }
 
 .navbar__links a {
+  flex: 0 0 auto;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -620,12 +626,8 @@ button:focus-visible,
     padding-block: 72px;
   }
 
-  .navbar {
-    flex-direction: column;
-  }
-
   .navbar__links {
-    width: 100%;
+    width: auto;
     gap: 0;
   }
 
@@ -635,11 +637,11 @@ button:focus-visible,
   }
 
   .language-toggle {
-    align-self: flex-end;
+    align-self: center;
   }
 
   .hero {
-    padding-top: 246px;
+    padding-top: 190px;
   }
 
   .hero h1 {

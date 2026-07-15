@@ -160,10 +160,14 @@ describe('App recruiter landing page', () => {
     )
   })
 
-  it('prevents responsive CSS from enabling navigation wrapping', () => {
+  it('keeps the compact navigation on one row without overlapping controls', () => {
     const { container } = renderApp()
+    const navbar = container.querySelector('.navbar')
+    const links = container.querySelector('.navbar__links')
 
-    expect(container.querySelector('.navbar__links')).toHaveAttribute(
+    expect(navbar).toHaveStyle({ flexDirection: 'row' })
+    expect(links).toHaveStyle({ minWidth: '0', overflowX: 'auto' })
+    expect(links).toHaveAttribute(
       'style',
       expect.stringContaining('flex-wrap: nowrap'),
     )
