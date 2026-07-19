@@ -241,6 +241,20 @@ describe('App recruiter landing page', () => {
     )
   })
 
+  it('describes the portfolio as Chinese-only in page metadata', () => {
+    const entryPage = new DOMParser().parseFromString(entryDocument, 'text/html')
+    const expectedDescription =
+      '郭家铭的中文招聘作品集，聚焦 AI 全栈、前端工程与 AI 视频产品交付，展示核心项目、技术能力和工作经历。'
+
+    expect(entryDocument).not.toContain('中英双语')
+    expect(
+      entryPage.querySelector('meta[name="description"]')?.getAttribute('content'),
+    ).toBe(expectedDescription)
+    expect(
+      entryPage.querySelector('meta[property="og:description"]')?.getAttribute('content'),
+    ).toBe(expectedDescription)
+  })
+
   it('keeps the compact navigation on one row without overlapping controls', () => {
     const { container } = renderApp()
     const navbar = container.querySelector('.navbar')
