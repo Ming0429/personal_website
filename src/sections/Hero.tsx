@@ -1,6 +1,8 @@
 import { AmbientBackdrop } from '../components/AmbientBackdrop'
+import { CopyIcon } from '../components/CopyIcon'
 import { ProofStrip } from '../components/ProofStrip'
 import { siteContent } from '../i18n/siteContent'
+import { PUBLIC_EMAIL } from '../lib/contact'
 
 interface HeroProps {
   onCopyEmail: () => Promise<void>
@@ -22,8 +24,15 @@ export function Hero({ onCopyEmail }: HeroProps) {
           <a className="button button--primary" href="#work">
             {hero.workCta}
           </a>
-          <button className="button button--secondary" type="button" onClick={onCopyEmail}>
-            {hero.contactCta}
+          <button
+            aria-label={`${hero.contactCta} · ${PUBLIC_EMAIL}`}
+            className="button button--secondary hero__contact-button"
+            type="button"
+            onClick={onCopyEmail}
+          >
+            <span>{hero.contactCta}</span>
+            <span className="hero__contact-email">{PUBLIC_EMAIL}</span>
+            <CopyIcon className="copy-icon" />
           </button>
         </div>
         <ProofStrip items={proofs} />

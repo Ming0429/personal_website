@@ -11,7 +11,7 @@ export interface SiteContent {
   }
   capabilities: { eyebrow: string; title: string; groups: Array<{ title: string; description: string; items: string[] }> }
   experience: { eyebrow: string; title: string; job: string; period: string; summary: string; education: string; educationPeriod: string }
-  contact: { eyebrow: string; title: string; body: string; emailLabel: string }
+  contact: { eyebrow: string; title: string; body: string }
 }
 
 export const siteContent: SiteContent = {
@@ -97,6 +97,5 @@ export const siteContent: SiteContent = {
     eyebrow: '保持联系',
     title: '一起构建下一款 AI 产品',
     body: '关注 AI 全栈、前端工程与 AI 视频方向的工作机会。',
-    emailLabel: '17611768486@163.com',
   },
 }

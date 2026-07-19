@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import entryDocument from '../index.html?raw'
 import App from './App'
+import { PUBLIC_EMAIL } from './lib/contact'
 
 class IntersectionObserverStub {
   observe = vi.fn()
@@ -40,7 +41,9 @@ describe('App recruiter landing page', () => {
     expect(within(navigation).getAllByRole('link')).toHaveLength(5)
     expect(screen.getByText('AI 全栈工程师（偏前端）')).toBeVisible()
     expect(screen.getByRole('link', { name: '查看项目' })).toHaveAttribute('href', '#work')
-    expect(screen.getByRole('button', { name: '联系我' })).toBeVisible()
+    expect(
+      screen.getByRole('button', { name: `联系我 · ${PUBLIC_EMAIL}` }),
+    ).toBeVisible()
   })
 
   it('copies the approved email from both contact actions and announces the exact address', async () => {
@@ -51,15 +54,25 @@ describe('App recruiter landing page', () => {
     })
     renderApp()
 
-    const actions = screen.getAllByRole('button', { name: /联系我|17611768486@163\.com/ })
-    expect(actions).toHaveLength(2)
+    const heroCopy = screen.getByRole('button', {
+      name: `联系我 · ${PUBLIC_EMAIL}`,
+    })
+    const contactCopy = screen.getByRole('button', {
+      name: `复制邮箱 ${PUBLIC_EMAIL}`,
+    })
 
-    fireEvent.click(actions[0])
+    expect(heroCopy.querySelector('svg')).toBeInTheDocument()
+    expect(contactCopy.querySelector('svg')).toBeInTheDocument()
 
-    expect(writeText).toHaveBeenCalledWith('17611768486@163.com')
+    fireEvent.click(heroCopy)
+
+    expect(writeText).toHaveBeenCalledWith(PUBLIC_EMAIL)
     expect(
       await screen.findByRole('status'),
-    ).toHaveTextContent('邮箱已复制：17611768486@163.com')
+    ).toHaveTextContent(`邮箱已复制：${PUBLIC_EMAIL}`)
+
+    fireEvent.click(contactCopy)
+    expect(writeText).toHaveBeenCalledTimes(2)
   })
 
   it('falls back to a temporary text area when the Clipboard API rejects', async () => {
@@ -73,10 +86,12 @@ describe('App recruiter landing page', () => {
     })
     renderApp()
 
-    fireEvent.click(screen.getByRole('button', { name: '联系我' }))
+    fireEvent.click(
+      screen.getByRole('button', { name: `联系我 · ${PUBLIC_EMAIL}` }),
+    )
 
     expect(await screen.findByRole('status')).toHaveTextContent(
-      '邮箱已复制：17611768486@163.com',
+      `邮箱已复制：${PUBLIC_EMAIL}`,
     )
     expect(document.execCommand).toHaveBeenCalledWith('copy')
   })
@@ -92,10 +107,12 @@ describe('App recruiter landing page', () => {
     })
     renderApp()
 
-    fireEvent.click(screen.getByRole('button', { name: '联系我' }))
+    fireEvent.click(
+      screen.getByRole('button', { name: `联系我 · ${PUBLIC_EMAIL}` }),
+    )
 
     expect(await screen.findByRole('status')).toHaveTextContent(
-      '复制失败，请手动复制：17611768486@163.com',
+      `复制失败，请手动复制：${PUBLIC_EMAIL}`,
     )
   })
 
@@ -111,12 +128,14 @@ describe('App recruiter landing page', () => {
     })
     renderApp()
 
-    fireEvent.click(screen.getByRole('button', { name: '联系我' }))
+    fireEvent.click(
+      screen.getByRole('button', { name: `联系我 · ${PUBLIC_EMAIL}` }),
+    )
     await vi.advanceTimersByTimeAsync(1000)
 
     expect(document.execCommand).toHaveBeenCalledWith('copy')
     expect(screen.getByRole('status')).toHaveTextContent(
-      '邮箱已复制：17611768486@163.com',
+      `邮箱已复制：${PUBLIC_EMAIL}`,
     )
     vi.useRealTimers()
   })
@@ -181,9 +200,9 @@ describe('App recruiter landing page', () => {
 
   it('uses only the approved email address and offers no phone, social, or resume action', () => {
     const { container } = renderApp()
-    expect(container.querySelector('a[href^="mailto:"]')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '17611768486@163.com' })).toBeVisible()
-    expect(container).toHaveTextContent('17611768486@163.com')
+    expect(screen.getByLabelText(`邮箱 ${PUBLIC_EMAIL}`)).toHaveTextContent(PUBLIC_EMAIL)
+    expect(document.querySelector('a[href^="mailto:"]')).not.toBeInTheDocument()
+    expect(container).toHaveTextContent(PUBLIC_EMAIL)
     expect(container).not.toHaveTextContent('guojiaming0429@gmail.com')
     expect(container).not.toHaveTextContent('下载简历')
     expect(container).not.toHaveTextContent('Download Resume')
