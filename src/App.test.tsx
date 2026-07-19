@@ -141,14 +141,29 @@ describe('App recruiter landing page', () => {
     expect(container).not.toHaveTextContent('Download Resume')
   })
 
-  it('presents four factual capability groups without progress bars', () => {
+  it('positions frontend engineering as the primary capability from the updated resume', () => {
     renderApp()
 
-    expect(screen.getByRole('heading', { name: '前端工程' })).toBeVisible()
-    expect(screen.getByRole('heading', { name: 'Node.js 后端' })).toBeVisible()
-    expect(screen.getByRole('heading', { name: 'AI 与多媒体' })).toBeVisible()
-    expect(screen.getByRole('heading', { name: 'Python 后端' })).toBeVisible()
-    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+    const capabilities = screen.getAllByRole('article').filter((article) =>
+      article.classList.contains('capability'),
+    )
+
+    expect(capabilities).toHaveLength(5)
+    expect(within(capabilities[0]).getByRole('heading', { name: '前端工程' })).toBeVisible()
+    expect(capabilities[0]).toHaveClass('capability--featured')
+    expect(screen.getByRole('heading', { name: 'AI 编程工程' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Next.js / Python 实践（AI 辅助）' })).toBeVisible()
+  })
+
+  it('uses resume-accurate project positioning without full-stack overclaims', () => {
+    const { container } = renderApp()
+
+    expect(container).toHaveTextContent('公司核心项目 · 前端核心研发')
+    expect(container).toHaveTextContent('个人项目 · AI 协作开发')
+    expect(container).toHaveTextContent('代码主要由 AI 辅助生成')
+    expect(container).not.toHaveTextContent('独立全栈开发')
+    expect(container).not.toHaveTextContent('独立完成产品设计、前端、FastAPI 后端')
+    expect(container).not.toHaveTextContent('13796837809')
   })
 
   it('shows the current role and education in the experience timeline', () => {

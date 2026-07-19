@@ -10,8 +10,11 @@ export function Capabilities() {
         <h2 id="capabilities-title">{copy.title}</h2>
       </header>
       <div className="capability-grid">
-        {copy.groups.map((group) => (
-          <article className="capability surface" key={group.title}>
+        {copy.groups.map((group, index) => (
+          <article
+            className={`capability surface${index === 0 ? ' capability--featured' : ''}`}
+            key={group.title}
+          >
             <h3>{group.title}</h3>
             <p>{group.description}</p>
             <ul>
