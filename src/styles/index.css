@@ -184,6 +184,24 @@ button:focus-visible,
   margin-top: 32px;
 }
 
+.hero__contact-button {
+  gap: 8px;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.hero__contact-email {
+  min-width: 0;
+  color: var(--cobalt-deep);
+  font-weight: 700;
+}
+
+.copy-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
 .button {
   min-height: 48px;
   display: inline-flex;
@@ -348,7 +366,37 @@ button:focus-visible,
 }
 
 .case-study__link {
+  min-height: 48px;
+  width: fit-content;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
   margin-top: 28px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.case-study__link:hover {
+  border-color: rgba(49, 91, 214, 0.32);
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(53, 77, 128, 0.12);
+}
+
+.case-study__link-domain {
+  color: var(--cobalt-deep);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .case-study__visual {
@@ -406,6 +454,13 @@ button:focus-visible,
   padding: clamp(24px, 4vw, 34px);
   border-radius: 24px;
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.capability--featured {
+  grid-column: 1 / -1;
+  border-color: rgba(49, 91, 214, 0.28);
+  background: rgba(245, 249, 255, 0.9);
+  box-shadow: 0 24px 76px rgba(49, 91, 214, 0.15);
 }
 
 .capability h3,
@@ -518,6 +573,49 @@ button:focus-visible,
   margin-top: 28px;
 }
 
+.contact__email {
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 28px;
+  padding: 5px 5px 5px 18px;
+  border: 1px solid rgba(49, 91, 214, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 14px 38px rgba(53, 77, 128, 0.12);
+  color: var(--ink);
+  font-weight: 750;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.contact__email > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact__copy-button {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cobalt);
+  color: #fff;
+  cursor: pointer;
+  transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.contact__copy-button:hover {
+  background: var(--cobalt-deep);
+  box-shadow: 0 8px 22px rgba(49, 91, 214, 0.28);
+}
+
 .ambient {
   position: absolute;
   z-index: -1;
@@ -596,8 +694,9 @@ button:focus-visible,
 .copy-toast {
   position: fixed;
   z-index: 60;
-  right: clamp(16px, 3vw, 36px);
-  bottom: clamp(16px, 3vw, 36px);
+  top: 92px;
+  left: 50%;
+  transform: translateX(-50%);
   max-width: calc(100vw - 32px);
   padding: 14px 18px;
   border: 1px solid rgba(49, 91, 214, 0.2);
@@ -622,7 +721,7 @@ button:focus-visible,
 @keyframes toast-enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translate(-50%, -10px);
   }
 }
 
@@ -669,6 +768,10 @@ button:focus-visible,
     grid-template-columns: 1fr;
   }
 
+  .capability--featured {
+    grid-column: auto;
+  }
+
   .ambient__orb {
     width: 90vw;
   }
@@ -680,9 +783,7 @@ button:focus-visible,
   }
 
   .copy-toast {
-    right: 16px;
-    bottom: 16px;
-    left: 16px;
+    width: max-content;
     text-align: center;
   }
 }
@@ -753,11 +854,24 @@ button:focus-visible,
     width: 100%;
   }
 
+  .hero__contact-button {
+    white-space: normal;
+  }
+
+  .hero__contact-email {
+    overflow-wrap: anywhere;
+  }
+
   .case-study__visual {
     height: 170px;
   }
 
   .contact {
     margin-block: 40px 72px;
+  }
+
+  .contact__email {
+    width: fit-content;
+    max-width: calc(100vw - 48px);
   }
 }

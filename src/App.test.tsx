@@ -70,6 +70,11 @@ describe('App recruiter landing page', () => {
     expect(
       await screen.findByRole('status'),
     ).toHaveTextContent(`邮箱已复制：${PUBLIC_EMAIL}`)
+    expect(await screen.findByRole('status')).toHaveClass('copy-toast')
+    expect(screen.getByRole('button', { name: `复制邮箱 ${PUBLIC_EMAIL}` })).toHaveClass(
+      'contact__copy-button',
+    )
+    expect(document.querySelector('.capability--featured')).toBeInTheDocument()
 
     fireEvent.click(contactCopy)
     expect(writeText).toHaveBeenCalledTimes(2)
@@ -149,10 +154,16 @@ describe('App recruiter landing page', () => {
     ).toBeVisible()
     expect(screen.getByRole('heading', { name: '素材智能分析平台' })).toBeVisible()
 
-    const productLink = screen.getByRole('link', { name: '访问在线产品' })
+    const productLink = screen.getByRole('link', {
+      name: '访问在线产品 material.minlya.com',
+    })
     expect(productLink).toHaveAttribute('href', 'https://material.minlya.com')
     expect(productLink).toHaveAttribute('target', '_blank')
+    expect(productLink).toHaveAttribute('rel', expect.stringContaining('noopener'))
     expect(productLink).toHaveAttribute('rel', expect.stringContaining('noreferrer'))
+    expect(within(productLink).getByText('material.minlya.com')).toHaveClass(
+      'case-study__link-domain',
+    )
 
     expect(workSection).not.toHaveTextContent('17611768486')
     expect(container).not.toHaveTextContent('guojiaming0429@gmail.com')

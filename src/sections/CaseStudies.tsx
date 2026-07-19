@@ -33,6 +33,7 @@ export function CaseStudies() {
           tags={work.personalCase.tags}
           href="https://material.minlya.com"
           linkLabel={work.personalCase.linkLabel}
+          linkDomain={work.personalCase.linkDomain}
         />
       </div>
     </section>

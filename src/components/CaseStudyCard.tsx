@@ -7,6 +7,7 @@ interface CaseStudyCardProps {
   tags: string[]
   href?: string
   linkLabel?: string
+  linkDomain?: string
 }
 
 export function CaseStudyCard({
@@ -18,6 +19,7 @@ export function CaseStudyCard({
   tags,
   href,
   linkLabel,
+  linkDomain,
 }: CaseStudyCardProps) {
   return (
     <article className={`case-study surface case-study--${kind}`}>
@@ -45,9 +47,16 @@ export function CaseStudyCard({
             <li key={tag}>{tag}</li>
           ))}
         </ul>
-        {href && linkLabel ? (
-          <a className="button button--secondary case-study__link" href={href} target="_blank" rel="noopener noreferrer">
-            {linkLabel}
+        {href && linkLabel && linkDomain ? (
+          <a
+            aria-label={`${linkLabel} ${linkDomain}`}
+            className="case-study__link"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{linkLabel}</span>
+            <span className="case-study__link-domain">{linkDomain}</span>
           </a>
         ) : null}
       </div>
