@@ -19,7 +19,7 @@ export const siteContent: SiteContent = {
   hero: {
     eyebrow: '前端工程 · AI 视频交互 · AI 协作开发',
     name: '郭家铭',
-    role: 'AI 全栈工程师（偏前端）',
+    role: '全栈工程师（偏前端）',
     headline: '让 AI 视频能力成为稳定、可交付的产品。',
     summary: '4 年大型业务系统前端研发经验，核心技术栈为 React、Vue 及相关生态，擅长复杂业务平台、AI 视频交互、状态管理、性能优化与工程化交付。',
     workCta: '查看项目',

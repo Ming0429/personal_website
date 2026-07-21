@@ -14,7 +14,7 @@
 
 核心定位：
 
-- 中文：郭家铭｜AI 全栈工程师（偏前端）
+- 中文：郭家铭｜全栈工程师（偏前端）
 - 英文：Guo Jiaming | AI Full-Stack Engineer, Frontend Focus
 - 经验主线：4 年大型业务系统研发，覆盖 React/Next.js、Node.js/FastAPI、AI 视频任务编排、Redis 并发控制、SSE 和 FFmpeg 多媒体处理。
 

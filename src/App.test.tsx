@@ -39,7 +39,7 @@ describe('App recruiter landing page', () => {
 
     const navigation = screen.getByRole('navigation')
     expect(within(navigation).getAllByRole('link')).toHaveLength(5)
-    expect(screen.getByText('AI 全栈工程师（偏前端）')).toBeVisible()
+    expect(screen.getByText('全栈工程师（偏前端）')).toBeVisible()
     expect(screen.getByRole('link', { name: '查看项目' })).toHaveAttribute('href', '#work')
     expect(
       screen.getByRole('button', { name: `联系我 · ${PUBLIC_EMAIL}` }),
@@ -253,6 +253,10 @@ describe('App recruiter landing page', () => {
     expect(
       entryPage.querySelector('meta[property="og:description"]')?.getAttribute('content'),
     ).toBe(expectedDescription)
+    expect(entryPage.title).toBe('郭家铭｜全栈工程师（偏前端）')
+    expect(
+      entryPage.querySelector('meta[property="og:title"]')?.getAttribute('content'),
+    ).toBe('郭家铭｜全栈工程师（偏前端）')
   })
 
   it('keeps the compact navigation on one row without overlapping controls', () => {
@@ -286,8 +290,8 @@ describe('App recruiter landing page', () => {
     expect(document.documentElement).toHaveAttribute('lang', 'zh-CN')
     expect(screen.queryByRole('button', { name: '中文' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'EN' })).not.toBeInTheDocument()
-    expect(screen.queryByText('郭家铭｜AI 全栈工程师（偏前端）')).not.toBeInTheDocument()
-    expect(screen.getByText('AI 全栈工程师（偏前端）')).toBeVisible()
+    expect(screen.queryByText('郭家铭｜全栈工程师（偏前端）')).not.toBeInTheDocument()
+    expect(screen.getByText('全栈工程师（偏前端）')).toBeVisible()
   })
 
   it('enables scroll reveal only after the observer is available', () => {

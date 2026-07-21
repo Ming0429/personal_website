@@ -130,7 +130,7 @@ describe('LanguageProvider', () => {
     vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('fr-FR')
     render(<LanguageProvider><Probe /></LanguageProvider>)
     expect(screen.getByText('zh')).toBeInTheDocument()
-    expect(screen.getByText('AI 全栈工程师（偏前端）')).toBeInTheDocument()
+    expect(screen.getByText('全栈工程师（偏前端）')).toBeInTheDocument()
   })
 })
 ```
@@ -171,7 +171,7 @@ export const siteContent: Record<Locale, SiteContent> = {
     hero: {
       eyebrow: 'AI Full-Stack Engineer · Frontend Focus',
       name: '郭家铭',
-      role: 'AI 全栈工程师（偏前端）',
+      role: '全栈工程师（偏前端）',
       headline: '让 AI 视频能力成为稳定、可交付的产品。',
       summary: '4 年大型业务系统研发经验，覆盖 React/Next.js、Node.js/FastAPI、AI 视频任务编排、Redis 并发控制、SSE 与 FFmpeg 多媒体处理。',
       workCta: '查看项目',
@@ -778,7 +778,7 @@ Delete the two `src/three` files and `src/assets/hero.png`. Remove the empty `sr
 
 - [ ] **Step 4: Update metadata**
 
-Set `<html lang="zh-CN">`, title `郭家铭｜AI 全栈工程师（偏前端）`, and a recruiter-focused meta description. Add an Open Graph title and description without exposing phone or resume data.
+Set `<html lang="zh-CN">`, title `郭家铭｜全栈工程师（偏前端）`, and a recruiter-focused meta description. Add an Open Graph title and description without exposing phone or resume data.
 
 - [ ] **Step 5: Update README**
 
